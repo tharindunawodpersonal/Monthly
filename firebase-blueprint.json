@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "Bill": {
+      "title": "Bill",
+      "description": "A monthly bill, savings plan, installment plan, or subscription allocation belonging to a specific authenticated user.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display title of the allocation (1 to 100 characters)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Monthly allocation amount in LKR (>= 0 and <= 1,000,000,000)."
+        },
+        "orderIndex": {
+          "type": "integer",
+          "description": "Zero-based display order index (0 to 10,000)."
+        },
+        "isSavings": {
+          "type": "boolean",
+          "description": "True if this allocation represents a savings plan."
+        },
+        "isLoan": {
+          "type": "boolean",
+          "description": "True if this allocation represents an installment or loan payment."
+        },
+        "isSubscription": {
+          "type": "boolean",
+          "description": "True if this allocation represents a recurring subscription."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "name",
+        "amount",
+        "orderIndex",
+        "isSavings",
+        "isLoan",
+        "isSubscription",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetConfig": {
+      "title": "BudgetConfig",
+      "description": "Per-user monthly income configuration document stored at id 'budget'.",
+      "type": "object",
+      "properties": {
+        "salary": {
+          "type": "number",
+          "description": "Monthly income in LKR (>= 0 and <= 1,000,000,000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "salary",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/bills/{billId}": {
+      "schema": {
+        "$ref": "#/entities/Bill"
+      },
+      "description": "User-isolated subcollection storing all monthly bill and savings allocations for the authenticated Google user."
+    },
+    "/users/{userId}/config/{configId}": {
+      "schema": {
+        "$ref": "#/entities/BudgetConfig"
+      },
+      "description": "User-isolated subcollection storing the user's monthly income configuration (document id 'budget')."
+    }
+  }
+}

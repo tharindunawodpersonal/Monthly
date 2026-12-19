@@ -1,0 +1,8 @@
+{
+  "name": "Monthly",
+  "description": "A modern monthly finance and bill tracker with Google Account sign-in, real-time cloud sync, reordering, and expense insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

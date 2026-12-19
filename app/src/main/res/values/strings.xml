@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Monthly</string>
+    <string name="cloud_only_badge">Cloud Synced</string>
+    <string name="theme_toggle_desc">Light and dark mode settings</string>
+    <string name="auth_subtitle">Connect your Google Account to keep your monthly income, bills, and savings securely synced in the cloud.</string>
+    <string name="auth_feature_sync_title">Always in sync</string>
+    <string name="auth_feature_sync_desc">No offline files or manual exports—every change updates immediately.</string>
+    <string name="auth_feature_private_title">Private to your account</string>
+    <string name="auth_feature_private_desc">Your allocations are isolated strictly to your signed-in Google Account.</string>
+    <string name="auth_feature_insights_title">Instant budget clarity</string>
+    <string name="auth_feature_insights_desc">Explore spending charts, savings cushions, and drag-to-reorder bills.</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="auth_checking_account">Checking account…</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_footer_note">Sign in with Google to access or start your cloud budget.</string>
+    <string name="account_dialog_title">Google Account</string>
+    <string name="connected_with_google">Connected with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="close">Close</string>
+</resources>
+

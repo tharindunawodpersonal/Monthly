@@ -1,0 +1,50 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:scaleX="0.85"
+        android:scaleY="0.85"
+        android:pivotX="54.0"
+        android:pivotY="54.0">
+
+        <!-- 1. Pocket Base/Body Back Frame (Light Warm Oatmeal/Beige) -->
+        <path
+            android:fillColor="#E1DBD0"
+            android:pathData="M34,34 h40 a6,6 0 0 1 6,6 v32 a6,6 0 0 1 -6,6 h-40 a6,6 0 0 1 -6,-6 v-32 a6,6 0 0 1 6,-6 Z" />
+
+        <!-- 2. Nesting Credit Cards (Top to Bottom, matching the user's gorgeous layered palette) -->
+        <!-- Card 1 (Vibrant Blue) -->
+        <path
+            android:fillColor="#3498DB"
+            android:pathData="M34,28 h40 a4,4 0 0 1 4,4 v28 h-48 v-28 a4,4 0 0 1 4,-4 Z" />
+
+        <!-- Card 2 (Vibrant Yellow/Orange) -->
+        <path
+            android:fillColor="#FFB606"
+            android:pathData="M35,33 h38 a4,4 0 0 1 4,4 v23 h-46 v-23 a4,4 0 0 1 4,-4 Z" />
+
+        <!-- Card 3 (Vibrant Grass Green) -->
+        <path
+            android:fillColor="#2ECC71"
+            android:pathData="M36,38 h36 a4,4 0 0 1 4,4 v18 h-44 v-18 a4,4 0 0 1 4,-4 Z" />
+
+        <!-- Card 4 (Vibrant Coral Red) -->
+        <path
+            android:fillColor="#FF5E5B"
+            android:pathData="M37,43 h34 a4,4 0 0 1 4,4 v13 h-42 v-13 a4,4 0 0 1 4,-4 Z" />
+
+        <!-- 3. Front Pocket Shading/Shadow (1dp shifted down to create depth on the notch/opening) -->
+        <path
+            android:fillColor="#D1C9BC"
+            android:pathData="M28,49 h12 c5,0 6,8 14,8 c8,0 9,-8 14,-8 h12 v21 a8,8 0 0 1 -8,8 h-36 a8,8 0 0 1 -8,-8 v-21 Z" />
+
+        <!-- 4. Front Pocket Leather Sleeve (Light off-white Oatmeal) -->
+        <path
+            android:fillColor="#EAE5DB"
+            android:pathData="M28,48 h12 c5,0 6,8 14,8 c8,0 9,-8 14,-8 h12 v22 a8,8 0 0 1 -8,8 h-36 a8,8 0 0 1 -8,-8 v-22 Z" />
+
+    </group>
+</vector>

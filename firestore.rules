@@ -1,0 +1,114 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidBill(data) {
+      return data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 100 &&
+             data.amount is number &&
+             data.amount >= 0 &&
+             data.amount <= 1000000000 &&
+             data.orderIndex is int &&
+             data.orderIndex >= 0 &&
+             data.orderIndex <= 10000 &&
+             data.isSavings is bool &&
+             data.isLoan is bool &&
+             data.isSubscription is bool &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidBudgetConfig(data) {
+      return data.salary is number &&
+             data.salary >= 0 &&
+             data.salary <= 1000000000 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // --- User-Scoped Bills Subcollection ---
+    match /users/{userId}/bills/{billId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(billId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(billId) &&
+                       incoming().keys().hasAll([
+                         'name', 'amount', 'orderIndex',
+                         'isSavings', 'isLoan', 'isSubscription',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'name', 'amount', 'orderIndex',
+                         'isSavings', 'isLoan', 'isSubscription',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidBill(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(billId) &&
+                       isValidBill(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'amount', 'orderIndex',
+                         'isSavings', 'isLoan', 'isSubscription',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(billId);
+    }
+
+    // --- User-Scoped Budget Config Subcollection ---
+    match /users/{userId}/config/{configId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && configId == 'budget';
+
+      allow create: if isOwner(userId) &&
+                       configId == 'budget' &&
+                       incoming().keys().hasAll(['salary', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['salary', 'createdAt', 'updatedAt']) &&
+                       isValidBudgetConfig(incoming());
+
+      allow update: if isOwner(userId) &&
+                       configId == 'budget' &&
+                       isValidBudgetConfig(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['salary', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && configId == 'budget';
+    }
+  }
+}
